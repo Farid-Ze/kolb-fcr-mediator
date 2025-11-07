@@ -1,9 +1,34 @@
+from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request, HTTPException
 from fastapi.exceptions import RequestValidationError
 from starlette.responses import JSONResponse
 from routers import auth, instrument, scoring, policy, resistance, mediator_training
+from database import lifespan_context
 
-app = FastAPI(title="Kolb-FCR Mediator API", version="0.1")
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    ASGI lifespan manager: startup/shutdown hooks.
+    
+    ACADEMIC RATIONALE:
+    - Async context manager pattern ensures resource cleanup even on error (PEP 492).
+    - DB connection pool initialized on startup → reduced first-request latency.
+    - Engine disposal on shutdown → prevents connection leaks (SQLAlchemy best practice).
+    
+    REFERENCE:
+    - FastAPI Lifespan Events: https://fastapi.tiangolo.com/advanced/events/
+    - PEP 492 (Coroutines with async/await): https://peps.python.org/pep-0492/
+    """
+    async with lifespan_context():
+        yield
+
+
+app = FastAPI(
+    title="Kolb-FCR Mediator API",
+    version="0.1",
+    lifespan=lifespan,
+)
 
 app.include_router(auth.router, prefix="/auth", tags=["auth"])
 app.include_router(instrument.router, prefix="/instrument", tags=["instrument"])
@@ -17,10 +42,10 @@ def health():
     return {"status": "ok"}
 
 
-def _problem_response(request: Request, status: int, title: str, detail: str | dict, type_url: str = "about:blank"):
+def _problem_response(request: Request, status: int, title: str, detail: str | dict | list, type_url: str = "about:blank"):
     """
     RFC 7807 Problem Details response helper.
-    detail may be a string or a dict (for validation errors we also add an `errors` member).
+    detail may be a string, dict, or list (for validation errors we also add an `errors` member).
     """
     content: dict = {
         "type": type_url,
@@ -48,6 +73,6 @@ async def validation_exception_handler(request: Request, exc: RequestValidationE
         request,
         422,
         title="Unprocessable Entity",
-        detail=exc.errors(),
+        detail=list(exc.errors()),  # Convert Sequence to list (compatible with dict type)
         type_url="https://datatracker.ietf.org/doc/html/rfc4918",
     )
