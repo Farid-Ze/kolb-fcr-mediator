@@ -8,6 +8,16 @@ Dokumen ini menguraikan model mental interaksi untuk Kolb-FCR Mediator Platform 
 
 ---
 
+## Ruang Lingkup & Non-Redundansi
+
+Dokumen ini adalah sumber kanonik untuk: (a) model mental interaksi manusia–komputer, (b) arsitektur interaksi dan pola UI, dan (c) implikasi desain yang dapat ditindaklanjuti untuk mediator dan admin.
+
+- Untuk peta teori formal lengkap beserta sitasi akademik dan metrik evaluasi lintas-teori, rujuk `docs/hci/Cognitive_Framework_Map.md` (bukan diulang di sini).
+- Untuk hierarki dashboard dan spesifikasi struktur layar, rujuk `docs/hci/Dashboard_Hierarchy_Spec.md` dan `docs/hci/Interaction_Flow.md`.
+- Untuk pemetaan data→UI, rujuk `docs/hci/Data_to_UI_Mapping.md`.
+
+Dengan demikian, dokumen ini menghindari pengulangan definisi teori yang telah dikurasi di peta teori dan fokus pada “bagaimana mediator berinteraksi” end-to-end.
+
 ## 1. Teori Landasan HCI
 
 ### 1.1 Norman's Seven Stages of Action (Norman, 2013)

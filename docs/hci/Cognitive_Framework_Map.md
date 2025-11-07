@@ -8,6 +8,15 @@ Dokumen ini memetakan **8 framework teoritis** dari psikologi kognitif, pedagogi
 
 ---
 
+## Ruang Lingkup & Non-Redundansi
+
+Dokumen ini adalah sumber kanonik untuk pemetaan teori→implementasi beserta sitasi dan KPI. Untuk menghindari duplikasi:
+
+- Detail alur interaksi, pola UI, dan affordance disajikan di `docs/hci/Mental_Model_HCI.md` dan `docs/hci/Dashboard_Hierarchy_Spec.md`.
+- Pemetaan data ke komponen UI terdapat di `docs/hci/Data_to_UI_Mapping.md`.
+
+Di sini kami tidak mengulang wireframe/IA; fokus pada rasional akademik, formula, dan metrik keberhasilan yang melandasi desain.
+
 ## 1. Experiential Learning Theory (Kolb, 1984)
 
 ### 1.1 Prinsip Teori
