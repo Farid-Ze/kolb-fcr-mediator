@@ -1,4 +1,3 @@
-version: "3.9"
 services:
   api:
     build:
@@ -7,8 +6,10 @@ services:
     env_file:
       - .env
     depends_on:
-      - db
-      - redis
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
     ports:
       - "8000:8000"
   web:
@@ -30,7 +31,12 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - dbdata:/var/lib/postgresql/data
+      - dbdata:/var/lib/postgresql
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U app -d kolb" ]
+      interval: 5s
+      timeout: 3s
+      retries: 5
   redis:
     image: redis:8
     ports:
