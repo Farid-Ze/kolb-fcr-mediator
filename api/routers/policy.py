@@ -1,6 +1,6 @@
 from fastapi import APIRouter
+from typing import Dict, List, Any
 from pydantic import BaseModel
-from typing import Dict, List, Tuple
 from services.policy import recommend_action
 
 router = APIRouter()
@@ -9,7 +9,7 @@ class PolicyRequest(BaseModel):
     student_id: str
     scores4d: Dict[str, float]
     scores2d: Dict[str, float]
-    context: Dict[str, float] | None = None
+    context: Dict[str, Any] | None = None  # Support history: List[str] + omega_avg: float
 
 @router.post("/recommend")
 def policy_recommend(req: PolicyRequest):

@@ -4,9 +4,12 @@ CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
 CREATE TABLE users (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  google_id TEXT NOT NULL UNIQUE,
   email TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
   role TEXT NOT NULL CHECK (role IN ('mediator','admin')),
-  created_at TIMESTAMP NOT NULL DEFAULT now()
+  created_at TIMESTAMP NOT NULL DEFAULT now(),
+  updated_at TIMESTAMP NOT NULL DEFAULT now()
 );
 
 CREATE TABLE cohorts (
@@ -48,7 +51,7 @@ CREATE TABLE responses (
   instrument_id UUID NOT NULL REFERENCES instruments(id) ON DELETE CASCADE,
   item_id UUID NOT NULL REFERENCES items(id) ON DELETE CASCADE,
   admin_cycle INT NOT NULL CHECK (admin_cycle >= 1),
-  raw_value INT NOT NULL CHECK (raw_value BETWEEN 1 AND 7),
+  raw_value INT NOT NULL CHECK (raw_value BETWEEN 1 AND 5),
   responded_at TIMESTAMP NOT NULL DEFAULT now()
 );
 CREATE INDEX idx_responses_student_cycle ON responses(student_id, admin_cycle);
